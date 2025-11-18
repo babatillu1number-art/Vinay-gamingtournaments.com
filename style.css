@@ -1,0 +1,375 @@
+/* --- 1. IMPORTS & FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary: #00ff88;   /* Neon Green */
+    --secondary: #6c5ce7; /* Purple */
+    --danger: #ff4757;    /* Red */
+    --gold: #f1c40f;      /* Gold */
+    --bg-dark: #09090b;   /* Deep Black */
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* --- 2. GENERAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #111;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+/* --- 3. ANIMATIONS --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px var(--primary); }
+    50% { box-shadow: 0 0 20px var(--primary), 0 0 10px var(--secondary); }
+    100% { box-shadow: 0 0 5px var(--primary); }
+}
+
+/* --- 4. NAVBAR --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(9, 9, 11, 0.8);
+    backdrop-filter: blur(10px); /* Glass Effect */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.logo span { color: var(--primary); }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--primary);
+    text-shadow: 0 0 8px var(--primary);
+}
+
+.btn-login {
+    background: linear-gradient(45deg, var(--secondary), #a55eea);
+    padding: 8px 25px;
+    border-radius: 30px;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-login:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6);
+}
+
+/* --- 5. HERO SECTION --- */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(9,9,11,0.3), var(--bg-dark)), 
+                url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem; /* Bada Text */
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--primary);
+    text-shadow: 0 0 20px var(--primary);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #e0e0e0;
+    background: rgba(0,0,0,0.5);
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+.cta-button {
+    padding: 15px 50px;
+    background: var(--primary);
+    color: #000;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    display: inline-block;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    background: #fff;
+    box-shadow: 0 0 40px var(--primary);
+}
+
+/* --- 6. GAMES & CARDS (GLASS EFFECT) --- */
+section { padding: 80px 5%; }
+
+h2, h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+.game-grid, .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Universal Card Style */
+.game-card, .price-card, .rule-card, .login-box, .kill-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.4s;
+    animation: fadeInUp 0.8s ease-out;
+    overflow: hidden;
+    position: relative;
+}
+
+.game-card:hover, .price-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 { margin-bottom: 5px; }
+.game-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: transparent;
+    border: 2px solid var(--secondary);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.game-card button:hover {
+    background: var(--secondary);
+    box-shadow: 0 0 15px var(--secondary);
+}
+
+/* --- 7. PRICING SPECIALS --- */
+.pricing-section { text-align: center; }
+
+.price {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(0,255,136,0.3);
+}
+
+.price-card.highlight {
+    border: 1px solid var(--secondary);
+    background: linear-gradient(160deg, rgba(108,92,231,0.1), rgba(0,0,0,0));
+    transform: scale(1.05);
+}
+
+/* --- 8. RULES PAGE --- */
+.rules-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.rule-card {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary);
+}
+
+.rule-card.strict { border-left: 5px solid var(--danger); }
+.rule-card .icon { font-size: 1.8rem; margin-right: 20px; color: #fff; }
+.rule-card.strict .icon { color: var(--danger); }
+
+/* --- 9. POINTS TABLE & KILL CARD --- */
+.kill-card {
+    display: flex;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    background: linear-gradient(45deg, #222, #111);
+    border: 1px solid var(--danger);
+}
+.kill-card .icon-box { font-size: 2.5rem; color: var(--danger); margin-right: 20px; }
+
+.table-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #161618;
+    border-radius: 10px;
+    padding: 20px;
+    border-top: 4px solid var(--gold);
+}
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 15px; color: var(--gold); border-bottom: 1px solid #333; }
+td { padding: 15px; border-bottom: 1px solid #222; color: #bbb; }
+.winner td { color: var(--gold); font-weight: bold; }
+
+/* --- 10. FORM / LOGIN / WHATSAPP --- */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80') center/cover;
+}
+
+.login-container::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); /* Dark overlay */
+}
+
+.login-box {
+    width: 400px;
+    padding: 40px;
+    z-index: 2;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+.input-group { position: relative; margin-bottom: 20px; }
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 14px;
+    color: var(--primary);
+    z-index: 10;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group textarea { padding-left: 45px; resize: none; }
+.input-group textarea + i { top: 15px; } /* Fix icon pos for textarea */
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+    background: #000;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+    background: #fff;
+    box-shadow: 0 0 25px var(--primary);
+    letter-spacing: 2px; /* Animation on hover */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #050505;
+    color: #555;
+    border-top: 1px solid #222;
+}

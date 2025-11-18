@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Registration - Gaming Vinay</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">GAMING<span>VINAY</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="points.html">Points</a></li>
+            <li><a href="rules.html">Rules</a></li>
+        </ul>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-box registration-box">
+            <h2>Join Tournament</h2>
+            <p>Fill details to send directly to Admin</p>
+            
+            <form onsubmit="sendToWhatsapp(event)">
+                
+                <div class="input-group">
+                    <i class="fas fa-users"></i>
+                    <input type="text" id="teamName" placeholder="Team Name" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fab fa-whatsapp"></i>
+                    <input type="number" id="whatsappNumber" placeholder="WhatsApp Number" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-comment-dots"></i>
+                    <textarea id="comment" placeholder="Player Names / Message..." rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">REGISTER NOW <i class="fab fa-whatsapp"></i></button>
+            </form>
+
+            <p class="signup-link">Need Help? <a href="#">Contact Support</a></p>
+        </div>
+    </div>
+
+    <script>
+        function sendToWhatsapp(e) {
+            e.preventDefault(); // Page reload hone se rokega
+
+            // 1. Values uthana
+            var team = document.getElementById("teamName").value;
+            var number = document.getElementById("whatsappNumber").value;
+            var message = document.getElementById("comment").value;
+
+            // 2. Message banana
+            var whatsappMessage = "Hello Admin, New Registration:%0a" + 
+                                  "🎮 *Team Name:* " + team + "%0a" + 
+                                  "📱 *Phone:* " + number + "%0a" + 
+                                  "📝 *Details:* " + message;
+
+            // 3. WhatsApp kholna (Apke number par)
+            // 91 lagaya hai India code ke liye
+            var url = "https://wa.me/919352901078?text=" + whatsappMessage;
+
+            window.open(url, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>
